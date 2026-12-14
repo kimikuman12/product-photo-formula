@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""Write the product-photo prompt formula entry to entry.txt."""
+"""Product Photo Prompt Formula — make.fun micro entry.
+
+Writes the formula text to $MAKEFUN_OUTPUT_DIR/entry.txt,
+falling back to ./out/entry.txt when the env var is unset.
+"""
 import os
 from pathlib import Path
 
-TEXT = """PRODUCT PHOTO FORMULA
-Swap brackets:
-"[PRODUCT: color/material] on [BACKGROUND: surface+color], [ANGLE: 45-degree hero/flat-lay/eye-level], [LIGHTING: soft window left, gentle shadow], [LENS: 85mm f/2.8, sharp label], [STYLE: clean e-commerce/editorial], [FRAME: square, fills 70%], [PROPS: 1-2 scale cues], centered, true color, no text/hands/clutter."
-Example: "Matte black ceramic mug on warm oak, 45-degree hero angle, soft window light left, gentle shadow, 85mm f/2.8, sharp logo, clean e-commerce style, square frame, mug fills 70%, steam wisp, linen napkin, centered, true color, no text/hands/clutter."
-Reuse: fix lighting/lens/style; swap product/background/props per SKU.
-"""
+ENTRY = """FORMULA: [PRODUCT] on [BACKGROUND], [LIGHTING], shot at [ANGLE] with [LENS], [STYLE], ultra-sharp, true color, no props stealing focus.
+Slots: PRODUCT=name+material+color; BACKGROUND=plain surface matching brand; LIGHTING=soft window left, soft shadow right, no harsh flash; ANGLE=45° hero or flat-lay top-down; LENS=85mm f/2.8 (phone: 2x portrait); STYLE=minimal premium / rustic handmade / bold pop.
+EXAMPLE: Matte black ceramic mug on warm oak, soft window light from left, 45° hero angle, 85mm f/2.8, minimal premium, steam curling, sharp logo, true color.
+REUSE: Swap only PRODUCT + BACKGROUND + STYLE; keep light, angle, lens fixed for a consistent shop grid. Shoot: clean lens, tap-focus logo, leave negative space for text."""
 
 
 def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "out"))
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "out")
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(TEXT, encoding="utf-8")
-    print(f"wrote {out_dir / 'entry.txt'} ({len(TEXT)} chars)")
+    (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
+    print(f"wrote {out_dir / 'entry.txt'} ({len(ENTRY)} chars, {len(ENTRY.split())} words)")
 
 
 if __name__ == "__main__":
